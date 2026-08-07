@@ -19,12 +19,11 @@
 
 ## 📦 下载与安装
 
-从 [Releases](https://github.com) 下载：
+从 [Releases]([https://github.com](https://github.com/Qzer2333/DailyToDo/releases)) 下载：
 
 | 文件 | 说明 |
 | --- | --- |
 | `DailyToDo-Setup.exe` | 安装包：无需管理员权限，自动创建开始菜单/桌面快捷方式，可卸载 |
-| `DailyToDo.exe` | 绿色版单文件：解压后直接双击运行 |
 
 两者均为**自包含**发布，已内置 .NET 运行时与 WebView2 加载器，**无需安装任何前置环境**（需要 Windows 10/11，系统自带 Edge WebView2 运行时）。
 
