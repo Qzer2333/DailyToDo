@@ -1,0 +1,17 @@
+﻿# build output
+bin/
+obj/
+publish/
+
+# app artifacts (distribute via GitHub Releases, not the repo)
+DailyToDo.exe
+DailyToDo-Setup.exe
+installer/Output/
+
+# local app data
+data/
+*.bak
+
+# local tooling / caches
+.dotnet-home*/
+.vs/

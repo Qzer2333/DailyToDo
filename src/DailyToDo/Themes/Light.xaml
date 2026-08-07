@@ -1,0 +1,32 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackground" Color="#F5F6FA"/>
+    <SolidColorBrush x:Key="PanelBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="PanelBorderBrush" Color="#E3E5EC"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#1F2430"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#6B7280"/>
+    <SolidColorBrush x:Key="TextDisabled" Color="#B0B6C3"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#1E9E62"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#157A4B"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="BadgeDailyBg" Color="#E1F4EA"/>
+    <SolidColorBrush x:Key="BadgeDailyFg" Color="#157A4B"/>
+    <SolidColorBrush x:Key="BadgeTimedBg" Color="#FFF1E6"/>
+    <SolidColorBrush x:Key="BadgeTimedFg" Color="#E07B2F"/>
+    <SolidColorBrush x:Key="BadgeScheduledBg" Color="#EAF7EC"/>
+    <SolidColorBrush x:Key="BadgeScheduledFg" Color="#3C9A54"/>
+    <SolidColorBrush x:Key="OverdueBrush" Color="#E5484D"/>
+    <SolidColorBrush x:Key="CompletedBrush" Color="#9AA3B2"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#F0F2F8"/>
+    <SolidColorBrush x:Key="WidgetBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SignInBrush" Color="#1E9E62"/>
+    <SolidColorBrush x:Key="ChartBarBrush" Color="#1E9E62"/>
+    <SolidColorBrush x:Key="CalendarTodayBrush" Color="#1E9E62"/>
+    <SolidColorBrush x:Key="CalendarDimText" Color="#C3C8D4"/>
+    <SolidColorBrush x:Key="CalendarCellHoverBrush" Color="#EDF0FA"/>
+    <SolidColorBrush x:Key="SignedInBg" Color="#E3F4E8"/>
+    <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="InputBorder" Color="#D6DAE3"/>
+</ResourceDictionary>
+
+

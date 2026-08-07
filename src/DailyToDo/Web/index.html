@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>DailyToDo</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">DailyToDo</div>
+      <div class="streak">连续签到 <b class="num" id="streakNum">0</b> 天</div>
+      <div class="quote" id="dailyQuote"></div>
+      <div class="spacer"></div>
+      <div class="today-badge off" id="todayBadge">今日未签到</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="panel">面板</button>
+        <button class="nav-btn" data-view="settings">设置</button>
+      </nav>
+    </header>
+
+    <!-- ======= 面板 ======= -->
+    <main id="panelView" class="view panel">
+      <section class="card cal-card">
+        <div class="cal-head">
+          <input id="jumpInput" class="jump-input" placeholder="跳转日期"/>
+          <div class="cal-nav">
+            <button class="icon-btn" id="calPrev" title="上一个">‹</button>
+            <button class="cal-title" id="calTitle">—</button>
+            <button class="icon-btn" id="calNext" title="下一个">›</button>
+          </div>
+          <button class="text-btn" id="calToday">今天</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-tooltip hidden" id="calTooltip"></div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="chart-head">
+          <div class="capsule" id="capsule">
+            <div class="capsule-thumb" id="capsuleThumb"></div>
+            <button class="capsule-btn active" data-mode="all">所有类型</button>
+            <button class="capsule-btn" data-mode="daily">仅每日任务</button>
+          </div>
+          <div class="chart-summary" id="chartSummary"></div>
+        </div>
+        <div class="chart-body" id="chartBody"></div>
+        <div class="chart-track">
+          <div class="chart-track-capsule" id="chartTrackCapsule">
+            <div class="chart-window" id="chartWindow"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tasks-card">
+        <div class="tasks-head">
+          <span class="tasks-progress num" id="tasksProgress"></span>
+          <button class="add-btn" id="addBtn" title="添加任务">＋</button>
+        </div>
+        <div class="tasks-list" id="tasksList"></div>
+        <div class="popover hidden" id="taskPopover">
+          <div class="pop-type" id="popTypeTabs">
+            <button class="pop-type-btn active" data-type="daily">每日</button>
+            <button class="pop-type-btn" data-type="timed">限时</button>
+            <button class="pop-type-btn" data-type="scheduled">预定</button>
+          </div>
+          <input id="popTitle" class="pop-title" placeholder="任务标题" maxlength="100"/>
+          <div class="pop-fields" id="popFields"></div>
+          <div class="pop-error hidden" id="popError"></div>
+          <div class="pop-actions">
+            <button class="btn" id="popCancel">取消</button>
+            <button class="btn primary" id="popSave">保存</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======= 设置 ======= -->
+    <main id="settingsView" class="view settings hidden">
+      <aside class="settings-nav card">
+        <button class="cat-btn active" data-cat="general">通用</button>
+        <button class="cat-btn" data-cat="notify">通知</button>
+        <button class="cat-btn" data-cat="appearance">外观</button>
+        <button class="cat-btn" data-cat="data">数据</button>
+      </aside>
+      <div class="settings-content" id="settingsContent"></div>
+    </main>
+  </div>
+  <!-- delete confirm modal -->
+  <div class="modal-mask hidden" id="delMask">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3.5h10"/>
+          <path d="M4.6 3.5v8.1a1.4 1.4 0 0 0 1.4 1.4h4a1.4 1.4 0 0 0 1.4-1.4V3.5"/>
+          <path d="M6.3 3.5V2.3h3.4v1.2"/>
+          <path d="M6.7 6.3v4.1"/>
+          <path d="M9.3 6.3v4.1"/>
+        </svg>
+      </div>
+      <div class="modal-text" id="delText">删除该任务？</div>
+      <div class="modal-actions">
+        <button class="btn" id="delCancel">取消</button>
+        <button class="btn danger" id="delConfirm">删除</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>'
+</html>
+
+
+
+
