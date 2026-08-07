@@ -19,7 +19,7 @@
 
 ## 📦 下载与安装
 
-从 [Releases]([https://github.com](https://github.com/Qzer2333/DailyToDo/releases)) 下载：
+从 [Releases](https://github.com/Qzer2333/DailyToDo/releases) 下载：
 
 | 文件 | 说明 |
 | --- | --- |
