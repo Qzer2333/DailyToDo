@@ -252,7 +252,7 @@ function niceTicks(max) {
   const rough = max / 4;
   const mag = Math.pow(10, Math.floor(Math.log10(rough)));
   const norm = rough / mag;
-  const step = (norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10) * mag;
+  const step = Math.max(1, (norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10) * mag);
   const ticks = [];
   for (let v = 0; v <= max; v += step) ticks.push(v);
   if (ticks[ticks.length - 1] < max) ticks.push(max);

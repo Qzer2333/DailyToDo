@@ -125,6 +125,8 @@ public class AppSettings
     public int NotificationLeadMinutes { get; set; } = 10;
     public bool AutoStart { get; set; }
     public string Theme { get; set; } = "Light";
+    public double? WidgetLeft { get; set; }
+    public double? WidgetTop { get; set; }
 }
 
 public class AppData

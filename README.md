@@ -24,16 +24,17 @@
 | 文件 | 说明 |
 | --- | --- |
 | `DailyToDo-Setup.exe` | 安装包：无需管理员权限，自动创建开始菜单/桌面快捷方式，可卸载 |
+| `DailyToDo.exe` | 绿色版单文件：解压后直接双击运行 |
 
-为**自包含**发布，已内置 .NET 运行时与 WebView2 加载器，**无需安装任何前置环境**（需要 Windows 10/11，系统自带 Edge WebView2 运行时）。
+两者均为**框架依赖**发布（不含 .NET 运行时），**首次使用前请先安装 [.NET 8 桌面运行时（x64）](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)**。需要 Windows 10/11（系统自带 Edge WebView2 运行时）。
 
 ## 🔧 从源码构建
 
 环境要求：.NET 8 SDK；构建安装包还需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)（`ISCC.exe` 在 PATH 中）。
 
 ```powershell
-# 发布自包含单文件 exe（输出到 publish\DailyToDo.exe）
-dotnet publish src/DailyToDo -c Release -r win-x64 --self-contained true `
+# 发布框架依赖单文件 exe（输出到 publish\DailyToDo.exe，用户需自行安装 .NET 8 桌面运行时）
+dotnet publish src/DailyToDo -c Release -r win-x64 --self-contained false `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 
 # 构建安装包（在项目根目录执行，输出 installer\Output\DailyToDo-Setup.exe）

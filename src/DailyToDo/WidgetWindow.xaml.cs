@@ -18,10 +18,20 @@ public partial class WidgetWindow : Window
     private double _startLeft, _startTop, _startWidth, _startHeight;
     private Point _startPoint;
     private bool _pinned = true;
+    private bool _hasSavedPosition;
 
     public WidgetWindow()
     {
         InitializeComponent();
+    }
+
+    public event Action? PositionChanged;
+
+    public void SetSavedPosition(double left, double top)
+    {
+        _hasSavedPosition = true;
+        Left = left;
+        Top = top;
     }
 
     private TodayViewModel? Vm => DataContext as TodayViewModel;
@@ -30,7 +40,7 @@ public partial class WidgetWindow : Window
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        PositionTopRight();
+        if (!_hasSavedPosition) PositionTopRight();
         MaxHeight = SystemParameters.WorkArea.Height - 20;
         Topmost = _pinned;
         PinIcon.Fill = (Brush)FindResource(_pinned ? "AccentBrush" : "TextSecondary");
@@ -43,24 +53,11 @@ public partial class WidgetWindow : Window
         Top = wa.Top + EdgeMargin;
     }
 
-    private void SnapToEdge()
-    {
-        var wa = SystemParameters.WorkArea;
-        if (Math.Abs(Left + ActualWidth - wa.Right) < Math.Abs(Left - wa.Left))
-            Left = wa.Right - ActualWidth - EdgeMargin;
-        else
-            Left = wa.Left + EdgeMargin;
-        if (Math.Abs(Top + ActualHeight - wa.Bottom) < Math.Abs(Top - wa.Top))
-            Top = wa.Bottom - ActualHeight - EdgeMargin;
-        else
-            Top = wa.Top + EdgeMargin;
-    }
-
     private void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.OriginalSource is System.Windows.Controls.Primitives.ButtonBase) return;
         try { DragMove(); } catch { /* released before drag started */ }
-        SnapToEdge();
+        PositionChanged?.Invoke();
     }
 
     private void Pin_Click(object sender, RoutedEventArgs e)
@@ -179,6 +176,7 @@ public partial class WidgetWindow : Window
         if (!_resizing) return;
         _resizing = false;
         ReleaseMouseCapture();
+        PositionChanged?.Invoke();
         e.Handled = true;
     }
 

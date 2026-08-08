@@ -95,6 +95,14 @@ public partial class App : Application
 
         _widgetVm = new TodayViewModel(_state);
         _widget = new WidgetWindow { DataContext = _widgetVm };
+        if (_state.Data.Settings.WidgetLeft is double wl && _state.Data.Settings.WidgetTop is double wt)
+            _widget.SetSavedPosition(wl, wt);
+        _widget.PositionChanged += () =>
+        {
+            _state.Data.Settings.WidgetLeft = _widget.Left;
+            _state.Data.Settings.WidgetTop = _widget.Top;
+            _state.Save();
+        };
         _tray = new TrayIconService(ShowMainWindow, ExitApp);
         _tray.Show();
 
